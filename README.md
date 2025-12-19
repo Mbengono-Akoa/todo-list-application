@@ -45,6 +45,26 @@ The frontend runs by default at http://localhost:4200
 
 -------------------------------------------------------------------------------------------------------------
 
+# Running the Project Locally with Docker
+1. Make sure Docker is installed :
+    - Install Docker Desktop: https://www.docker.com/products/docker-desktop/
+2. Build and Start the Containers
+    - At the root folder (where docker-compose.yml is located), run the command in terminal : docker compose up --build
+
+This will:
+    - Build the backend image
+    - Build the frontend image (Angular → Nginx)
+    - Start both containers
+    - Attach logs to the console
+
+3. Access the Application
+    - Frontend (Angular built into Nginx): http://localhost:4200
+    - Backend (Node API): http://localhost:4000/api
+
+MongoDB is online (Atlas), so nothing else to install.
+
+-------------------------------------------------------------------------------------------------------------
+
 # Features
 The Todo List Application is a full-stack app with the following features:
 1. User Authentication
@@ -66,5 +86,49 @@ The Todo List Application is a full-stack app with the following features:
     - The frontend is built with Angular and features a modern, responsive UI, ensuring usability on desktops, tablets, and mobile devices.
 6. Secure API
     - Backend API endpoints are protected, requiring a valid JWT token to access user-specific tasks.
+
+-------------------------------------------------------------------------------------------------------------
+
+
+# Deploying the Application on Google Cloud Platform (GCP)
+1. Create a Project on GCP
+    - Go to https://console.cloud.google.com/
+
+2. Install the Google Cloud CLI
+    - https://docs.cloud.google.com/sdk/docs/install-sdk?hl=fr
+    - Login
+    - Set the project
+
+3. Push your Docker images to Artifact Registry
+    - Backend : From the Backend folder, run this : 
+        - gcloud builds submit --tag \
+        - europe-west1-docker.pkg.dev/YOUR_PROJECT_ID/todo-repo/backend
+    - Frontend : Fom the Frontend folder, run :
+        - gcloud builds submit --tag \
+        - europe-west1-docker.pkg.dev/YOUR_PROJECT_ID/todo-repo/frontend
+
+4. Deploy the Backend to Cloud Run : 
+  - gcloud run deploy todo-backend \
+  - image europe-west1-docker.pkg.dev/YOUR_PROJECT_ID/todo-repo/backend \
+  - platform managed \
+  - region europe-west1 \
+  - allow-unauthenticated \
+  - set-env-vars MONGO_URI="your online mongo url",TOKEN_SECRET="your secret"
+
+You will be given a public URL like : https://todo-backend-xxxx-a.run.app
+
+5. Deploy the Frontend to Cloud Run :
+    - First, set the API base URL in Angular’s environment file to the backend URL Cloud Run gave you.
+    - Build Angular app with : npm run build
+    - From Frontend folder, 
+        - gcloud builds submit --tag \
+        - europe-west1-docker.pkg.dev/YOUR_PROJECT_ID/todo-repo/frontend
+    - Deploy :
+        - gcloud run deploy todo-frontend \
+        - image europe-west1-docker.pkg.dev/YOUR_PROJECT_ID/todo-repo/frontend \
+        - platform managed \
+        - region europe-west1 \
+        - allow-unauthenticated
+You will be given another public URL (the frontend URL).
 
 -------------------------------------------------------------------------------------------------------------
