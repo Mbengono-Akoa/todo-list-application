@@ -1,0 +1,41 @@
+<div class="max-w-md mx-auto mt-20 p-6 bg-white shadow rounded">
+  <h2 class="text-2xl font-semibold mb-4">Create Account</h2>
+
+  <input
+    type="text"
+    placeholder="Full name"
+    [(ngModel)]="name"
+    class="w-full mb-3 p-2 border rounded"
+  />
+
+  <input
+    type="email"
+    placeholder="Email"
+    [(ngModel)]="email"
+    class="w-full mb-3 p-2 border rounded"
+  />
+
+  <input
+    type="password"
+    placeholder="Password"
+    [(ngModel)]="password"
+    class="w-full mb-3 p-2 border rounded"
+  />
+
+  <p *ngIf="error" class="text-red-500 text-sm mb-2">
+    {{ error }}
+  </p>
+
+  <button
+    (click)="register()"
+    [disabled]="loading"
+    class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 disabled:opacity-50"
+  >
+    {{ loading ? 'Creating account...' : 'Register' }}
+  </button>
+
+  <p class="text-sm text-center mt-4">
+    Already have an account?
+    <a routerLink="/login" class="text-blue-600">Login</a>
+  </p>
+</div>

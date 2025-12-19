@@ -1,0 +1,138 @@
+<header class="bg-gray-800 text-white p-4 flex justify-between items-center">
+  <h1 class="text-lg font-semibold">Todo List</h1>
+
+  <button
+    (click)="logout()"
+    class="bg-red-500 px-4 py-1 rounded hover:bg-red-600"
+  >
+    Logout
+  </button>
+</header>
+
+<div class="max-w-2xl mx-auto mt-6">
+  <h2 class="text-xl font-semibold mb-3">Add New Task</h2>
+
+  <div class="bg-white p-4 shadow rounded mb-6">
+    <input
+      [(ngModel)]="title"
+      placeholder="Task title"
+      class="w-full p-2 mb-2 border rounded"
+    />
+
+    <textarea
+      [(ngModel)]="description"
+      placeholder="Description"
+      class="w-full p-2 mb-2 border rounded"
+    ></textarea>
+
+    <select
+      [(ngModel)]="priority"
+      class="w-full p-2 mb-2 border rounded"
+    >
+      <option value="low">Low priority</option>
+      <option value="medium">Medium priority</option>
+      <option value="high">High priority</option>
+    </select>
+
+    <p *ngIf="formError" class="text-red-500 text-sm mb-2">
+      {{ formError }}
+    </p>
+
+    <button
+      (click)="addTask()"
+      class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+    >
+      Add Task
+    </button>
+  </div>
+
+  <div
+    *ngFor="let task of tasks; trackBy: trackById"
+    class="p-4 bg-white shadow mb-2 rounded flex justify-between items-center"
+  >
+    <div>
+      <div class="flex items-center gap-2">
+        <input
+          type="checkbox"
+          [checked]="task.status === 'completed'"
+          (change)="toggleStatus(task)"
+        />
+
+        <h3
+          class="font-semibold"
+          [class.line-through]="task.status === 'completed'"
+        >
+          {{ task.title }}
+        </h3>
+
+        <span class="text-xs bg-gray-200 px-2 py-1 rounded">
+          {{ task.priority }}
+        </span>
+      </div>
+
+      <p class="text-sm text-gray-600">
+        {{ task.description }}
+      </p>
+    </div>
+
+    <div class="flex gap-3">
+      <button
+        (click)="openEditModal(task)"
+        class="text-blue-600"
+      >
+        Edit
+      </button>
+
+      <button
+        (click)="deleteTask(task._id)"
+        class="text-red-600"
+      >
+        Delete
+      </button>
+    </div>
+  </div>
+</div>
+
+<div
+  *ngIf="isEditModalOpen"
+  class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center"
+>
+  <div class="bg-white p-6 rounded w-full max-w-md">
+    <h3 class="text-xl font-semibold mb-4">Edit Task</h3>
+
+    <input
+      [(ngModel)]="selectedTask.title"
+      class="w-full p-2 mb-2 border rounded"
+    />
+
+    <textarea
+      [(ngModel)]="selectedTask.description"
+      class="w-full p-2 mb-2 border rounded"
+    ></textarea>
+
+    <select
+      [(ngModel)]="selectedTask.priority"
+      class="w-full p-2 mb-4 border rounded"
+    >
+      <option value="low">Low</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+    </select>
+
+    <div class="flex justify-end gap-3">
+      <button
+        (click)="closeEditModal()"
+        class="px-4 py-2 border rounded"
+      >
+        Cancel
+      </button>
+
+      <button
+        (click)="updateTask()"
+        class="px-4 py-2 bg-blue-600 text-white rounded"
+      >
+        Save
+      </button>
+    </div>
+  </div>
+</div>
