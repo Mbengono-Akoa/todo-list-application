@@ -29,6 +29,13 @@ todo-list-application/
 
 # Starting Backend
 cd todo-list-application/Backend
+
+# Environment Variables
+Create a `.env` file in the root of the `Backend` folder and add the following:
+    MONGO_URI=mongodb+srv://admin:admin@cluster0.xy7evod.mongodb.net/TodoList?appName=Cluster0
+    PORT=4000
+    TOKEN_SECRET=newuserrestapi
+
 npm install
 npm run dev
 
