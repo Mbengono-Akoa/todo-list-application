@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: ./Backend
+    container_name: todo-backend
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=development
+      - MONGO_URI=mongodb+srv://admin:admin@cluster0.xy7evod.mongodb.net/TodoList?appName=Cluster0
+      - PORT=4000
+      - TOKEN_SECRET=newuserrestapi
+    volumes:
+      - ./Backend:/usr/src/app
+
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    container_name: todo-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
